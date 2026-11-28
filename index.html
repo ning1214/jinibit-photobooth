@@ -1,12 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    content="width=device-width, initial-scale=1.0">
 
-  <title>SKZOO Photo Booth</title>
+  <title>SKZOO Photobooth</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -20,10 +22,14 @@
       <img
         src="assets/background.png"
         class="home-background"
-        alt="手繪拍貼機">
+        alt="SKZOO 拍貼機"
+      >
 
-      <button id="startBtn" class="image-button start-button">
+      <button id="startBtn"
+        class="image-button start-button">
+
         <img src="assets/start.png" alt="START">
+
       </button>
 
     </div>
@@ -38,43 +44,80 @@
 
     <div class="camera-box">
 
-      <video id="camera"
-             autoplay playsinline muted></video>
+      <!-- 即時相機 -->
+      <video
+        id="camera"
+        class="hidden"
+        autoplay
+        playsinline
+        muted
+      ></video>
 
-      <img id="uploadedPreview"
-           class="hidden"
-           alt="照片預覽">
+      <!-- 拍完後的靜止照片 -->
+      <canvas
+        id="photoPreview"
+        class="hidden"
+      ></canvas>
 
-      <canvas id="photoPreview" class="hidden"></canvas>
+      <!-- SKZOO 插畫 -->
       <canvas id="overlay"></canvas>
 
     </div>
 
-    <div class="controls">
 
-      
+    <!-- 拍攝模式的按鈕 -->
+    <div id="shootControls" class="controls">
 
-      <!-- 拍照 -->
-      <button id="captureBtn"
-              class="image-button hidden">
-        <img src="assets/camera-button.png"
-             alt="拍照">
+      <button id="captureBtn" class="image-button">
+
+        <img
+          src="assets/camera-button.png"
+          alt="拍照"
+        >
+
       </button>
 
-      <!-- 上傳 -->
-      <label class="image-button upload-label">
-        <img src="assets/upload-button.png"
-             alt="上傳">
-        <input type="file"
-               id="uploadInput"
-               accept="image/*"
-               hidden>
+      <label
+        id="uploadLabel"
+        class="image-button upload-label"
+      >
+
+        <img
+          src="assets/upload-button.png"
+          alt="上傳"
+        >
+
+        <input
+          type="file"
+          id="uploadInput"
+          accept="image/*"
+          hidden
+        >
+
       </label>
 
-      <!-- 重拍 -->
+    </div>
+
+
+    <!-- 確認模式的按鈕 -->
+    <div id="reviewControls" class="controls hidden">
+
       <button id="retakeBtn" class="image-button">
-        <img src="assets/retake-button.png"
-             alt="重拍">
+
+        <img
+          src="assets/retake-button.png"
+          alt="重拍"
+        >
+
+      </button>
+
+      <button id="nextBtn" class="image-button">
+
+        <img
+          src="assets/next-button.png"
+          alt="下一張"
+        >
+
       </button>
 
     </div>
@@ -90,43 +133,43 @@
     <h2>YOUR PHOTO ♡</h2>
 
     <canvas id="resultCanvas"></canvas>
-    
+
     <img
       id="savePreview"
       class="hidden"
-      alt="SKZOO 四格拍貼照片"
+      alt="你的 SKZOO 拍貼照片"
     >
 
-<p id="saveHint" class="hidden">
-  如果沒有自動下載，可以長按上方照片儲存！
-</p>
+    <p id="saveHint" class="hidden">
+      如果沒有自動下載，可以長按上方照片儲存 ♡
+    </p>
 
+    <div class="controls">
 
-   
-<div class="controls">
+      <button id="saveBtn" class="image-button">
 
-  <button id="captureBtn" class="image-button">
-    <img src="assets/camera-button.png" alt="拍照">
-  </button>
+        <img
+          src="assets/save-button.png"
+          alt="下載"
+        >
 
-  <label id="uploadLabel" class="image-button upload-label">
-    <img src="assets/upload-button.png" alt="上傳">
-    <input type="file" id="uploadInput" accept="image/*" hidden>
-  </label>
+      </button>
 
-  <button id="retakeBtn" class="image-button hidden">
-    <img src="assets/retake-button.png" alt="重拍">
-  </button>
+      <button id="restartBtn" class="image-button">
 
-  <button id="nextBtn" class="image-button hidden">
-    <img src="assets/next-button.png" alt="下一張">
-  </button>
+        <img
+          src="assets/start.png"
+          alt="重新開始"
+        >
 
-</div>
+      </button>
+
+    </div>
 
   </section>
 
   <script src="script.js"></script>
 
 </body>
+
 </html>
