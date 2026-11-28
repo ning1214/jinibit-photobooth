@@ -8,8 +8,8 @@
 body {
   margin: 0;
   padding: 0;
-  background: #fff5ed;
-  color: #a56f66;
+  background: #f6fbff;
+  color: #7c6966;
   font-family: Arial, sans-serif;
   text-align: center;
 }
@@ -97,7 +97,7 @@ body {
 h2 {
   font-size: 24px;
   margin: 12px 0;
-  color: #a16f6d;
+  color: #7c69666d;
 }
 
 
@@ -109,8 +109,8 @@ h2 {
   aspect-ratio: 498 / 539;
   margin: 20px auto;
   overflow: hidden;
-  background: #ead9d2;
-  border: 5px solid #ffd2b3;
+  background: #f6fbff;
+  border: 5px solid #ffd1b300;
   border-radius: 12px;
   box-sizing: content-box;
 }
@@ -206,7 +206,7 @@ h2 {
 }
 
 #saveHint {
-  color: #a56f66;
+  color: #7c6966;
   font-size: 14px;
   line-height: 1.7;
   padding: 0 15px;
