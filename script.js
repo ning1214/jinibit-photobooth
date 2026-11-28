@@ -14,6 +14,9 @@ const nextBtn = document.getElementById("nextBtn");
 const saveBtn = document.getElementById("saveBtn");
 const restartBtn = document.getElementById("restartBtn");
 
+// 下一張／完成按鈕的圖片
+const nextBtnImage = nextBtn.querySelector("img");
+
 const shootControls =
   document.getElementById("shootControls");
 
@@ -86,7 +89,6 @@ let savedImageURL = null;
 
 
 // 相機放大倍率
-// 1 代表維持原始裁切比例
 
 const CAMERA_ZOOM = 1;
 
@@ -133,6 +135,14 @@ assetsReady.catch(error => {
   console.error("圖片載入失敗：", error);
 
 });
+
+
+// 預先載入完成按鈕
+
+const finishButtonImage = new Image();
+
+finishButtonImage.src =
+  "assets/finish-button.png";
 
 
 // ==============================
@@ -295,11 +305,7 @@ function showShooting() {
 
   isReviewing = false;
 
-  // 隱藏靜止照片
-
   photoPreview.classList.add("hidden");
-
-  // 顯示即時相機
 
   if (cameraStream) {
 
@@ -332,8 +338,6 @@ function showReview(photoCanvas) {
 
   isReviewing = true;
 
-  // 設定預覽照片尺寸
-
   photoPreview.width = photoCanvas.width;
   photoPreview.height = photoCanvas.height;
 
@@ -346,8 +350,6 @@ function showReview(photoCanvas) {
 
   );
 
-  // 顯示剛剛拍下來的照片
-
   photoPreviewCtx.drawImage(
     photoCanvas,
     0,
@@ -356,29 +358,40 @@ function showReview(photoCanvas) {
 
   photoPreview.classList.remove("hidden");
 
-  // 隱藏即時相機
-
   video.classList.add("hidden");
-
-  // 隱藏拍照、上傳
 
   shootControls.classList.add("hidden");
 
-  // 顯示重拍、下一張
 
-  reviewControls.classList.remove("hidden");
+  // 第四張改成完成按鈕
 
   if (currentPhoto === 3) {
+
+    nextBtnImage.src =
+      "assets/finish-button.png";
+
+    nextBtnImage.alt = "完成";
 
     statusText.textContent =
       "最後一張！確認照片後就完成囉 ♡";
 
   } else {
 
+    // 前三張使用下一張按鈕
+
+    nextBtnImage.src =
+      "assets/next-button.png";
+
+    nextBtnImage.alt = "下一張";
+
     statusText.textContent =
       "確認照片，或是再拍一次 ♡";
 
   }
+
+  // 顯示確認模式按鈕
+
+  reviewControls.classList.remove("hidden");
 
 }
 
@@ -405,6 +418,13 @@ startBtn.onclick = async function () {
     photos = [null, null, null, null];
 
     isReviewing = false;
+
+    // 恢復下一張按鈕
+
+    nextBtnImage.src =
+      "assets/next-button.png";
+
+    nextBtnImage.alt = "下一張";
 
     home.classList.add("hidden");
     result.classList.add("hidden");
@@ -483,8 +503,6 @@ captureBtn.onclick = async function () {
 
     }
 
-    // 等待相機準備完成
-
     if (video.readyState < 2) {
 
       statusText.textContent =
@@ -494,11 +512,7 @@ captureBtn.onclick = async function () {
 
     }
 
-    // 拍下照片
-
     const photo = makePhoto(video);
-
-    // 進入確認模式
 
     showReview(photo);
 
@@ -556,8 +570,6 @@ uploadInput.onchange = async function () {
 
     const photo = makePhoto(uploadedImage);
 
-    // 上傳照片也進入確認模式
-
     showReview(photo);
 
   } catch (error) {
@@ -592,8 +604,6 @@ retakeBtn.onclick = function () {
 
   if (busy || !isReviewing) return;
 
-  // 清除目前這格的照片
-
   photos[currentPhoto] = null;
 
   photoPreviewCtx.clearRect(
@@ -605,8 +615,6 @@ retakeBtn.onclick = function () {
 
   );
 
-  // 回到拍攝模式
-
   showShooting();
 
   statusText.textContent =
@@ -616,7 +624,7 @@ retakeBtn.onclick = function () {
 
 
 // ==============================
-// 下一張
+// 下一張／完成
 // ==============================
 
 nextBtn.onclick = async function () {
@@ -629,7 +637,7 @@ nextBtn.onclick = async function () {
 
   try {
 
-    // 第四張確認完成
+    // 第四張按下完成，合成照片
 
     if (currentPhoto === 3) {
 
@@ -641,7 +649,7 @@ nextBtn.onclick = async function () {
 
     }
 
-    // 進入下一格
+    // 前三張進入下一格
 
     currentPhoto++;
 
@@ -748,13 +756,9 @@ async function generateResult() {
 
   resultCtx.drawImage(frame, 0, 0);
 
-  // 顯示完成頁面
-
   studio.classList.add("hidden");
 
   result.classList.remove("hidden");
-
-  // 關閉相機
 
   stopCamera();
 
@@ -793,8 +797,6 @@ saveBtn.onclick = async function () {
   busy = true;
 
   try {
-
-    // 將 Canvas 轉成 PNG
 
     if (!savedImageURL) {
 
@@ -873,6 +875,13 @@ restartBtn.onclick = function () {
   photos = [null, null, null, null];
 
   isReviewing = false;
+
+  // 將完成按鈕恢復成下一張
+
+  nextBtnImage.src =
+    "assets/next-button.png";
+
+  nextBtnImage.alt = "下一張";
 
   photoPreviewCtx.clearRect(
 
