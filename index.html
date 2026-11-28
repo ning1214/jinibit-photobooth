@@ -45,6 +45,7 @@
            class="hidden"
            alt="照片預覽">
 
+      <canvas id="photoPreview" class="hidden"></canvas>
       <canvas id="overlay"></canvas>
 
     </div>
@@ -101,20 +102,27 @@
 </p>
 
 
-    <div class="controls">
+   
+<div class="controls">
 
-      <button id="saveBtn" class="image-button">
-        <img src="assets/save-button.png"
-             alt="存檔">
-      </button>
+  <button id="captureBtn" class="image-button">
+    <img src="assets/camera-button.png" alt="拍照">
+  </button>
 
-      
-      <button id="restartBtn" class="image-button">
-        <img src="assets/again.png" alt="重新開始">
-      </button>
+  <label id="uploadLabel" class="image-button upload-label">
+    <img src="assets/upload-button.png" alt="上傳">
+    <input type="file" id="uploadInput" accept="image/*" hidden>
+  </label>
 
+  <button id="retakeBtn" class="image-button hidden">
+    <img src="assets/retake-button.png" alt="重拍">
+  </button>
 
-    </div>
+  <button id="nextBtn" class="image-button hidden">
+    <img src="assets/next-button.png" alt="下一張">
+  </button>
+
+</div>
 
   </section>
 
