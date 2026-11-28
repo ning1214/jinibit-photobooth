@@ -66,37 +66,40 @@
 
 
     <!-- 拍攝模式的按鈕 -->
-    <div id="shootControls" class="controls">
+    
+<!-- 拍攝模式的按鈕 -->
+<div id="shootControls" class="controls">
 
-      <button id="captureBtn" class="image-button">
+  <label
+    id="uploadLabel"
+    class="image-button upload-label"
+  >
 
-        <img
-          src="assets/camera-button.png"
-          alt="拍照"
-        >
+    <img
+      src="assets/upload-button.png"
+      alt="上傳"
+    >
 
-      </button>
+    <input
+      type="file"
+      id="uploadInput"
+      accept="image/*"
+      hidden
+    >
 
-      <label
-        id="uploadLabel"
-        class="image-button upload-label"
-      >
+  </label>
 
-        <img
-          src="assets/upload-button.png"
-          alt="上傳"
-        >
+  <button id="captureBtn" class="image-button">
 
-        <input
-          type="file"
-          id="uploadInput"
-          accept="image/*"
-          hidden
-        >
+    <img
+      src="assets/camera-button.png"
+      alt="拍照"
+    >
 
-      </label>
+  </button>
 
-    </div>
+</div>
+
 
 
     <!-- 確認模式的按鈕 -->
@@ -155,11 +158,12 @@
 
       </button>
 
+      
       <button id="restartBtn" class="image-button">
 
         <img
-          src="assets/start.png"
-          alt="重新開始"
+        src="assets/restart-button.png"
+        alt="再拍一張"
         >
 
       </button>
