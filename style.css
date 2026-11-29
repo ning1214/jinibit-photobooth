@@ -145,7 +145,7 @@ h2 {
 }
 
 
-/* SKZOO 角色永遠位於最上層 */
+/* SKZOO 角色位於最上層 */
 
 #overlay {
   z-index: 2;
