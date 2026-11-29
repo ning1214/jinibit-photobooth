@@ -753,7 +753,7 @@ async function generateResult() {
   resultCtx.drawImage(characters, 0, 0);
 
   // 疊上完整相框
-
+  resultCtx.drawImage(frame, 0, 0);
   
   // 將完成的拍貼轉成可以長按儲存的 PNG
   const blob = await new Promise((resolve, reject) => {
