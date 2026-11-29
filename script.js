@@ -14,7 +14,6 @@ const nextBtn = document.getElementById("nextBtn");
 const saveBtn = document.getElementById("saveBtn");
 const restartBtn = document.getElementById("restartBtn");
 
-// 下一張／完成按鈕的圖片
 const nextBtnImage = nextBtn.querySelector("img");
 
 const shootControls =
@@ -76,15 +75,10 @@ const areas = [
 // ==============================
 
 let currentPhoto = 0;
-
 let photos = [null, null, null, null];
-
 let cameraStream = null;
-
 let busy = false;
-
 let isReviewing = false;
-
 let savedImageURL = null;
 
 
@@ -107,7 +101,10 @@ function loadImage(src) {
     const img = new Image();
 
     img.onload = () => resolve(img);
-    img.onerror = reject;
+
+    img.onerror = () => {
+      reject(new Error("圖片載入失敗：" + src));
+    };
 
     img.src = src;
 
@@ -120,20 +117,30 @@ let frame;
 
 const assetsReady = Promise.all([
 
-  loadImage("assets/characters.png"),
-  loadImage("assets/frame.png")
+  loadImage("assets/characters.png?v=8"),
+  loadImage("assets/frame.png?v=8")
 
 ]).then(([charImg, frameImg]) => {
 
   characters = charImg;
   frame = frameImg;
 
+  console.log(
+    "角色圖片尺寸：",
+    characters.naturalWidth,
+    characters.naturalHeight
+  );
+
+  console.log(
+    "相框圖片尺寸：",
+    frame.naturalWidth,
+    frame.naturalHeight
+  );
+
 });
 
 assetsReady.catch(error => {
-
-  console.error("圖片載入失敗：", error);
-
+  console.error(error);
 });
 
 
@@ -168,9 +175,7 @@ function drawCover(
     source.height;
 
   if (!sw || !sh) {
-
     throw new Error("照片尚未準備完成");
-
   }
 
   const scale =
@@ -183,19 +188,15 @@ function drawCover(
   const sy = (sh - cropH) / 2;
 
   ctx.drawImage(
-
     source,
-
     sx,
     sy,
     cropW,
     cropH,
-
     0,
     0,
     width,
     height
-
   );
 
 }
@@ -237,7 +238,7 @@ function makePhoto(source) {
 
   } else {
 
-    // 上傳照片不翻轉、不額外放大
+    // 上傳照片不翻轉
 
     drawCover(
       ctx,
@@ -272,19 +273,15 @@ function updateOverlay() {
   );
 
   overlayCtx.drawImage(
-
     characters,
-
     area.x,
     area.y,
     area.w,
     area.h,
-
     0,
     0,
     area.w,
     area.h
-
   );
 
   document.querySelector(".camera-box")
@@ -317,12 +314,7 @@ function showShooting() {
 
   }
 
-  // 顯示拍照、上傳
-
   shootControls.classList.remove("hidden");
-
-  // 隱藏重拍、下一張
-
   reviewControls.classList.add("hidden");
 
 }
@@ -342,12 +334,10 @@ function showReview(photoCanvas) {
   photoPreview.height = photoCanvas.height;
 
   photoPreviewCtx.clearRect(
-
     0,
     0,
     photoPreview.width,
     photoPreview.height
-
   );
 
   photoPreviewCtx.drawImage(
@@ -362,8 +352,7 @@ function showReview(photoCanvas) {
 
   shootControls.classList.add("hidden");
 
-
-  // 第四張改成完成按鈕
+  // 第四張使用完成按鈕
 
   if (currentPhoto === 3) {
 
@@ -377,8 +366,6 @@ function showReview(photoCanvas) {
 
   } else {
 
-    // 前三張使用下一張按鈕
-
     nextBtnImage.src =
       "assets/next-button.png";
 
@@ -388,8 +375,6 @@ function showReview(photoCanvas) {
       "確認照片，或是再拍一次 ♡";
 
   }
-
-  // 顯示確認模式按鈕
 
   reviewControls.classList.remove("hidden");
 
@@ -414,12 +399,8 @@ startBtn.onclick = async function () {
     clearSavePreview();
 
     currentPhoto = 0;
-
     photos = [null, null, null, null];
-
     isReviewing = false;
-
-    // 恢復下一張按鈕
 
     nextBtnImage.src =
       "assets/next-button.png";
@@ -440,7 +421,10 @@ startBtn.onclick = async function () {
 
     console.error(error);
 
-    alert("插畫載入失敗，請檢查 assets 資料夾。");
+    alert(
+      "插畫載入失敗，請檢查 assets 資料夾。\n"
+      + error.message
+    );
 
   } finally {
 
@@ -463,14 +447,12 @@ captureBtn.onclick = async function () {
 
   try {
 
-    // 第一次按下拍照，先開啟相機
+    // 第一次按下拍照，開啟相機
 
     if (!cameraStream) {
 
       if (!navigator.mediaDevices?.getUserMedia) {
-
         throw new Error("此瀏覽器不支援相機");
-
       }
 
       cameraStream =
@@ -558,9 +540,7 @@ uploadInput.onchange = async function () {
   try {
 
     if (file.type && !file.type.startsWith("image/")) {
-
       throw new Error("請選擇圖片檔案");
-
     }
 
     imageURL = URL.createObjectURL(file);
@@ -582,9 +562,7 @@ uploadInput.onchange = async function () {
   } finally {
 
     if (imageURL) {
-
       URL.revokeObjectURL(imageURL);
-
     }
 
     uploadInput.value = "";
@@ -607,12 +585,10 @@ retakeBtn.onclick = function () {
   photos[currentPhoto] = null;
 
   photoPreviewCtx.clearRect(
-
     0,
     0,
     photoPreview.width,
     photoPreview.height
-
   );
 
   showShooting();
@@ -637,7 +613,7 @@ nextBtn.onclick = async function () {
 
   try {
 
-    // 第四張按下完成，合成照片
+    // 第四張按下完成
 
     if (currentPhoto === 3) {
 
@@ -654,7 +630,6 @@ nextBtn.onclick = async function () {
     currentPhoto++;
 
     updateOverlay();
-
     showShooting();
 
     statusText.textContent =
@@ -702,6 +677,39 @@ function clearSavePreview() {
 
 
 // ==============================
+// 將 Canvas 轉成 PNG
+// ==============================
+
+function canvasToPNG() {
+
+  return new Promise((resolve, reject) => {
+
+    resultCanvas.toBlob(
+
+      blob => {
+
+        if (blob) {
+
+          resolve(blob);
+
+        } else {
+
+          reject(new Error("PNG 產生失敗"));
+
+        }
+
+      },
+
+      "image/png"
+
+    );
+
+  });
+
+}
+
+
+// ==============================
 // 合成最後四格拍貼
 // ==============================
 
@@ -710,82 +718,105 @@ async function generateResult() {
   await assetsReady;
 
   if (photos.some(photo => !photo)) {
-
     throw new Error("尚未完成四張照片");
+  }
 
+  if (!frame || !frame.naturalWidth) {
+    throw new Error("相框圖片尚未載入");
   }
 
   clearSavePreview();
 
-  resultCanvas.width = frame.naturalWidth;
-  resultCanvas.height = frame.naturalHeight;
+  // 設定完整拍貼尺寸
+
+  resultCanvas.width = 1200;
+  resultCanvas.height = 1600;
 
   resultCtx.clearRect(
-
     0,
     0,
     resultCanvas.width,
     resultCanvas.height
-
   );
 
-  // 放入四張照片
+
+  // 第一層：四張照片
 
   photos.forEach((photo, i) => {
 
     const a = areas[i];
 
     resultCtx.drawImage(
-
       photo,
-
       a.x,
       a.y,
       a.w,
       a.h
-
     );
 
   });
 
-  // 疊上 SKZOO
 
-  resultCtx.drawImage(characters, 0, 0);
+  // 第二層：SKZOO 角色
 
-  // 疊上完整相框
-  resultCtx.drawImage(frame, 0, 0);
-  
-  // 將完成的拍貼轉成可以長按儲存的 PNG
-  const blob = await new Promise((resolve, reject) => {
-    resultCanvas.toBlob(
-      result => result
-        ? resolve(result)
-        : reject(new Error("PNG 產生失敗")),
-      "image/png"
-    );
-  });
+  resultCtx.drawImage(
+    characters,
+    0,
+    0,
+    1200,
+    1600
+  );
+
+
+  // 第三層：完整相框
+
+  resultCtx.drawImage(
+    frame,
+    0,
+    0,
+    1200,
+    1600
+  );
+
+  console.log("照片、角色、相框合成完成");
+
+
+  // 所有圖層合成後，才轉換成 PNG
+
+  const blob = await canvasToPNG();
 
   savedImageURL = URL.createObjectURL(blob);
 
+
+  // 顯示可以長按儲存的圖片
+
   savePreview.src = savedImageURL;
+
   savePreview.classList.remove("hidden");
 
+
   // 顯示儲存提示文字
+
   saveHint.textContent =
     "如果無法下載，也可以長按圖片儲存！";
 
   saveHint.classList.remove("hidden");
 
+
   // 隱藏原本的 Canvas
+
   resultCanvas.classList.add("hidden");
 
+
+  // 進入完成頁面
+
   studio.classList.add("hidden");
+
   result.classList.remove("hidden");
 
   stopCamera();
 
 }
-
 
 
 // ==============================
@@ -797,9 +828,7 @@ function stopCamera() {
   if (!cameraStream) return;
 
   cameraStream.getTracks().forEach(track => {
-
     track.stop();
-
   });
 
   cameraStream = null;
@@ -821,28 +850,15 @@ saveBtn.onclick = async function () {
 
   try {
 
+    // 使用已經合成好的完整圖片
+
     if (!savedImageURL) {
 
-      const blob =
-        await new Promise((resolve, reject) => {
-
-          resultCanvas.toBlob(
-
-            result => result
-              ? resolve(result)
-              : reject(new Error("PNG 產生失敗")),
-
-            "image/png"
-
-          );
-
-        });
+      const blob = await canvasToPNG();
 
       savedImageURL = URL.createObjectURL(blob);
 
     }
-
-    // 顯示可以長按儲存的圖片
 
     savePreview.src = savedImageURL;
 
@@ -851,6 +867,7 @@ saveBtn.onclick = async function () {
     saveHint.classList.remove("hidden");
 
     resultCanvas.classList.add("hidden");
+
 
     // 自動下載
 
@@ -868,9 +885,9 @@ saveBtn.onclick = async function () {
 
   } catch (error) {
 
-    console.error("儲存失敗：", error);
+    console.error(error);
 
-    alert("照片產生失敗，請再試一次。");
+    alert("照片下載失敗，可以試試長按圖片儲存。");
 
   } finally {
 
@@ -899,20 +916,16 @@ restartBtn.onclick = function () {
 
   isReviewing = false;
 
-  // 將完成按鈕恢復成下一張
-
   nextBtnImage.src =
     "assets/next-button.png";
 
   nextBtnImage.alt = "下一張";
 
   photoPreviewCtx.clearRect(
-
     0,
     0,
     photoPreview.width,
     photoPreview.height
-
   );
 
   photoPreview.classList.add("hidden");
