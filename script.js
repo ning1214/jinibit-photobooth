@@ -754,15 +754,38 @@ async function generateResult() {
 
   // 疊上完整相框
 
-  resultCtx.drawImage(frame, 0, 0);
+  
+  // 將完成的拍貼轉成可以長按儲存的 PNG
+  const blob = await new Promise((resolve, reject) => {
+    resultCanvas.toBlob(
+      result => result
+        ? resolve(result)
+        : reject(new Error("PNG 產生失敗")),
+      "image/png"
+    );
+  });
+
+  savedImageURL = URL.createObjectURL(blob);
+
+  savePreview.src = savedImageURL;
+  savePreview.classList.remove("hidden");
+
+  // 顯示儲存提示文字
+  saveHint.textContent =
+    "如果無法下載，也可以長按圖片儲存！";
+
+  saveHint.classList.remove("hidden");
+
+  // 隱藏原本的 Canvas
+  resultCanvas.classList.add("hidden");
 
   studio.classList.add("hidden");
-
   result.classList.remove("hidden");
 
   stopCamera();
 
 }
+
 
 
 // ==============================
