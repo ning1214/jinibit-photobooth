@@ -149,8 +149,7 @@ assetsReady.catch(error => {
 const finishButtonImage = new Image();
 
 finishButtonImage.src =
-  "assets/finish-button.png?v=10";
-
+  "assets/finish-button.png?v=11";
 
 // ==============================
 // 維持照片比例並裁切
@@ -357,7 +356,7 @@ function showReview(photoCanvas) {
   if (currentPhoto === 3) {
 
   nextBtnImage.src =
-    "assets/finish-button.png?v=10";
+  "assets/finish-button.png?v=11";
 
   nextBtnImage.alt = "完成";
 
