@@ -117,8 +117,8 @@ let frame;
 
 const assetsReady = Promise.all([
 
-  loadImage("assets/characters.png?v=8"),
-  loadImage("assets/frame.png?v=8")
+    loadImage("assets/characters.png?v=9"),
+  loadImage("assets/frame.png?v=9")
 
 ]).then(([charImg, frameImg]) => {
 
