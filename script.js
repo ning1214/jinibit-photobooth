@@ -149,7 +149,7 @@ assetsReady.catch(error => {
 const finishButtonImage = new Image();
 
 finishButtonImage.src =
-  "assets/finish-button.png";
+  "assets/finish-button.png?v=10";
 
 
 // ==============================
@@ -356,25 +356,25 @@ function showReview(photoCanvas) {
 
   if (currentPhoto === 3) {
 
-    nextBtnImage.src =
-      "assets/finish-button.png";
+  nextBtnImage.src =
+    "assets/finish-button.png?v=10";
 
-    nextBtnImage.alt = "完成";
+  nextBtnImage.alt = "完成";
 
-    statusText.textContent =
-      "最後一張！確認照片後就完成囉 ♡";
+  statusText.textContent =
+    "最後一張！確認照片後就完成囉 ♡";
 
-  } else {
+} else {
 
-    nextBtnImage.src =
-      "assets/next-button.png";
+  nextBtnImage.src =
+    "assets/next-button.png";
 
-    nextBtnImage.alt = "下一張";
+  nextBtnImage.alt = "下一張";
 
-    statusText.textContent =
-      "確認照片，或是再拍一次 ♡";
+  statusText.textContent =
+    "確認照片，或是再拍一次 ♡";
 
-  }
+}
 
   reviewControls.classList.remove("hidden");
 
